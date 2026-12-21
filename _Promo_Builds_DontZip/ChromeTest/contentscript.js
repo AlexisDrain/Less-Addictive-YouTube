@@ -14,7 +14,8 @@ const defaultSettings = {
   homepage: false,
   subs: true,
   shorts: false,
-  explore: false,
+  coreNav: true,
+  // explore: false,
   newnessDot: true,
 };
 
@@ -164,21 +165,54 @@ function buildCSS() {
     );
   }
 
-  // Explore
-  if (!settings.explore) {
+  // Core navigation: the entire left sidebar
+  if (!settings.coreNav) {
     hide(
-      // Explore entries on the mini sidebar
-      '[aria-label="Explore"]',
-      '[title="Explore"]',
-      // The Explore section, wherever it sits in the sidebar. Several links
-      // are listed so it still matches if YouTube drops one of them.
-      'ytd-guide-section-renderer:has(a[href="/gaming"])',
-      'ytd-guide-section-renderer:has(a[href^="/feed/storefront"])',
-      'ytd-guide-section-renderer:has(a[href^="/feed/news_destination"])',
-      'ytd-guide-section-renderer:has(a[href^="/feed/trending"])'
+      // full sidebar (expanded, or sliding over the page)
+      "tp-yt-app-drawer#guide",
+      // collapsed icon-only sidebar
+      "ytd-mini-guide-renderer",
+      // the menu button that opens the sidebar
+      "ytd-masthead #guide-button"
     );
+    // Reclaim the space YouTube reserves for the sidebar.
+    css += "ytd-page-manager { margin-left: 0 !important; }\n";
   }
 
+  // Explore (post 2026 update)
+  /*
+  if (!settings.explore) {
+    // Explore entries on the mini sidebar
+    hide('[aria-label="Explore"]', '[title="Explore"]');
+ 
+    // The Explore section of the full sidebar, wherever it sits. It is
+    // recognised by links only Explore has. Several are listed so it still
+    // matches if YouTube drops one of them.
+    const exploreLinks = [
+      'a[href="/gaming"]',
+      'a[href^="/feed/storefront"]',
+      'a[href^="/feed/news_destination"]',
+      'a[href^="/feed/trending"]',
+    ];
+    // Never hide a section that also holds core navigation or YouTube's own
+    // products. In the Dec 2026 sidebar layout, "Movies & TV" moved next to
+    // those, and matching on it alone removed far more than Explore.
+    const notExplore = [
+      'a[href="/"]',
+      'a[href^="/feed/subscriptions"]',
+      'a[href^="/feed/history"]',
+      'a[href^="/feed/you"]',
+      'a[href*="music.youtube.com"]',
+      'a[href*="youtubekids.com"]',
+      'a[href*="tv.youtube.com"]',
+    ]
+      .map((link) => ":not(:has(" + link + "))")
+      .join("");
+    for (const link of exploreLinks) {
+      hide("ytd-guide-section-renderer:has(" + link + ")" + notExplore);
+    }
+  }
+*/
   // Blue "new content" dot in the sidebar
   if (!settings.newnessDot) {
     hide("ytd-guide-entry-renderer[line-end-style=dot] #newness-dot");

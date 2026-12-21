@@ -14,7 +14,8 @@ const defaultSettings = {
   homepage: false,
   subs: true,
   shorts: false,
-  explore: false,
+  coreNav: true,
+  // explore: false,
   newnessDot: true,
 };
 
