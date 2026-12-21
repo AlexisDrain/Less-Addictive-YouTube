@@ -26,7 +26,7 @@ List of his changes: https://github.com/AlexisDrain/Less-Addictive-YouTube/pull/
 ## Changelog  
 
 (12-20-2026) v1.52:  
-- Replaced "Show Explore content" with "Show core navigation (entire left sidebar)."
+- Replaced "Show Explore content" with "Show core navigation (entire left sidebar)."  
 
 (12-16-2026) v1.51:  
 - Fixed bug: "Show videos on home page/subscription page."  
